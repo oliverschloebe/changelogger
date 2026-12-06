@@ -8,9 +8,9 @@
  
 /*
 Plugin Name: Changelogger
-Version: 1.4.0
+Version: 1.4.1
 Plugin URI: https://www.schloebe.de/wordpress/changelogger-plugin/
-Description: <strong>WordPress 2.7+ only.</strong> For many many people a changelog is a very important thing; it is all about justifying to your users why they should upgrade to the latest version of a plugin. Changelogger shows the latest changelog right on the plugin listing page, whenever there's a plugin ready to be updated.
+Description: <strong>WordPress 6.7+ only.</strong> For many many people a changelog is a very important thing; it is all about justifying to your users why they should upgrade to the latest version of a plugin. Changelogger shows the latest changelog right on the plugin listing page, whenever there's a plugin ready to be updated.
 Author: Oliver Schl&ouml;be
 Author URI: https://www.schloebe.de/
 
@@ -35,7 +35,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 /**
  * Define the plugin version
  */
-const CLOSVERSION = "1.4.0";
+const CLOSVERSION = "1.4.1";
 
 
 /** 
@@ -44,7 +44,7 @@ const CLOSVERSION = "1.4.0";
 * @package 		WordPress_Plugins
 * @subpackage 	Changelogger
 * @since 		1.0
-* @author 		scripts@schloebe.de
+* @author 		wordpress@schloebe.de
 */
 class Changelogger {
 	public bool $textdomain_loaded;
@@ -56,7 +56,7 @@ class Changelogger {
 	* PHP 5 Constructor
  	*
  	* @since 		1.0
- 	* @author 		scripts@schloebe.de
+ 	* @author 		wordpress@schloebe.de
  	*/		
 	public function __construct() {
 		$this->textdomain_loaded = false;
@@ -75,7 +75,7 @@ class Changelogger {
 	* PHP 4 Compatible Constructor
  	*
  	* @since 		1.0
- 	* @author 		scripts@schloebe.de
+ 	* @author 		wordpress@schloebe.de
  	*/
 	public function Changelogger() {
 		$this->__construct();
@@ -86,7 +86,7 @@ class Changelogger {
  	* Enqueue the scripts and styles
  	* 
  	* @since 		1.2.10
- 	* @author 		scripts@schloebe.de
+ 	* @author 		wordpress@schloebe.de
  	*/		
 	public function enqueue_scripts_and_styles() {
 		wp_enqueue_script(
@@ -110,11 +110,10 @@ class Changelogger {
  	*
  	* @since 		1.0
  	* @uses 		$pagenow
- 	* @author 		scripts@schloebe.de
+ 	* @author 		wordpress@schloebe.de
  	*/
 	public function init() {
 		global $pagenow;
-		if ( !function_exists("add_action") ) return;
 		
 		if( $pagenow == 'plugins.php' && !isset( $_GET['action'] ) ) {
 			$this->enqueue_scripts_and_styles();
@@ -129,7 +128,7 @@ class Changelogger {
  	* @since 		1.0
  	* @param 		string $file
  	* @param 		array $plugin_data
- 	* @author 		scripts@schloebe.de
+ 	* @author 		wordpress@schloebe.de
  	*/
 	public function display_info_row( $file, $plugin_data ) {
 		global $wp_version;
@@ -215,7 +214,7 @@ class Changelogger {
  	* SACK response function for loading a changlog inline
  	*
  	* @since 		1.2
- 	* @author 		scripts@schloebe.de
+ 	* @author 		wordpress@schloebe.de
  	*/
 	public function clos_ajax_load_changelog() {
 		check_ajax_referer( 'clos_load_changelog', 'security' );
@@ -280,7 +279,7 @@ class Changelogger {
  	* Delete the cached plugin changelog data
  	*
  	* @since 		1.2.6
- 	* @author 		scripts@schloebe.de
+ 	* @author 		wordpress@schloebe.de
  	*/
 	public function flush_changelog_cache( $new_value ) {
 		$plugins_updated = false;
@@ -315,7 +314,7 @@ class Changelogger {
  	* Initialize and load the plugin textdomain
  	*
  	* @since 		1.0
- 	* @author 		scripts@schloebe.de
+ 	* @author 		wordpress@schloebe.de
  	*/
 	public function load_textdomain() {
 		if($this->textdomain_loaded) return;
@@ -329,7 +328,7 @@ class Changelogger {
  	* introduced in 2.8
  	*
  	* @since 		1.2
- 	* @author 		scripts@schloebe.de
+ 	* @author 		wordpress@schloebe.de
  	*/
 	public function _esc_attr__( string $str ) {
 		return esc_attr__( $str, 'changelogger' );
@@ -340,7 +339,7 @@ class Changelogger {
 	 * Writes javascript stuff into plugin page header
 	 *
 	 * @since 		1.2
-	 * @author 		scripts@schloebe.de
+	 * @author 		wordpress@schloebe.de
 	 */
 	public function js_admin_header() {
 		wp_print_scripts([ 'sack' ]);
